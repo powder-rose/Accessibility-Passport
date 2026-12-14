@@ -14,6 +14,8 @@ COPY --from=build /app/dist ./dist
 COPY --chmod=0644 scripts/database.mjs ./scripts/database.mjs
 COPY --chmod=0644 scripts/lib/database-backup.mjs ./scripts/lib/database-backup.mjs
 COPY --chmod=0644 scripts/healthcheck.mjs ./scripts/healthcheck.mjs
+COPY --chmod=0644 scripts/mail.mjs ./scripts/mail.mjs
+COPY --chmod=0644 scripts/lib/lead-mail.mjs ./scripts/lib/lead-mail.mjs
 # Build context files may have restrictive host permissions (e.g. umask 077).
 # Runtime code must be readable by node, but remain owned by root.
 RUN chmod -R a+rX dist scripts

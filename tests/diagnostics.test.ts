@@ -226,6 +226,7 @@ test('diagnostics counts failed log writes without throwing and isolates process
       lead_submission: 2,
       http_request: 1,
       article_publication: 0,
+      lead_mail: 0,
     },
     codeFailuresTotal: {
       'lead_submission:ENOSPC': 2,
@@ -237,6 +238,7 @@ test('diagnostics counts failed log writes without throwing and isolates process
     lead_submission: 0,
     http_request: 0,
     article_publication: 0,
+    lead_mail: 0,
   });
 });
 

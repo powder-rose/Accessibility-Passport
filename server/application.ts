@@ -15,9 +15,13 @@ import { Diagnostics } from './diagnostics';
 import { validateDomainConfiguration } from './origin';
 import { metrikaMarkup } from './metrika';
 import { startArticleScheduler } from './articles/scheduler';
+import { startMailWorker } from './mail/worker';
+import { createMailTransport } from '../scripts/lib/lead-mail.mjs';
 
 export async function createApplication(config: Config) {
   validateDomainConfiguration(config, getSiteContent());
+  if (config.mail && !config.appOrigin)
+    throw new Error('Set APP_ORIGIN before enabling lead mail.');
   const root = process.cwd();
   const app = express();
   const store = new Store(config.databasePath);
@@ -210,12 +214,23 @@ export async function createApplication(config: Config) {
       diagnostics.failure('article_publication', error);
     },
   );
+  const stopMailWorker = config.mail
+    ? startMailWorker(
+        store.mail,
+        createMailTransport(config.mail),
+        config.appOrigin!,
+        (error) => {
+          diagnostics.failure('lead_mail', error);
+        },
+      )
+    : undefined;
   return {
     app,
     store,
     diagnostics,
     async close() {
       stopArticleScheduler();
+      await stopMailWorker?.();
       await vite?.close();
       store.close();
     },

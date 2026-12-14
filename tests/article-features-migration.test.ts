@@ -182,7 +182,7 @@ for (const variant of variants) {
       const store = new Store(filename);
       const db = new DatabaseSync(filename, { readOnly: true });
       try {
-        assert.equal(db.prepare('PRAGMA user_version').get()?.user_version, 8);
+        assert.equal(db.prepare('PRAGMA user_version').get()?.user_version, 9);
         assert.equal(store.isAvailable(), true);
         assert.equal(store.findLeadHash('preserved-lead'), 'lead-hash');
         assert.equal(

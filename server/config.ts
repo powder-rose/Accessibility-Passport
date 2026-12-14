@@ -3,6 +3,7 @@ import { loadEnvFile } from 'node:process';
 import { resolve } from 'node:path';
 import { isScryptHash } from '../scripts/lib/admin-password.mjs';
 import { isLoopbackOrigin, normalizeOrigin } from './origin';
+import { readMailConfig, type MailConfig } from '../scripts/lib/lead-mail.mjs';
 
 export interface Config {
   production: boolean;
@@ -13,6 +14,7 @@ export interface Config {
   trustProxy: number;
   adminPasswordHash: string;
   adminSessionSecret: string;
+  mail?: MailConfig;
 }
 export function readConfig(): Config {
   if (existsSync('.env')) loadEnvFile('.env');
@@ -64,5 +66,6 @@ export function readConfig(): Config {
     appOrigin,
     adminPasswordHash: hash,
     adminSessionSecret: secret,
+    mail: readMailConfig(),
   };
 }

@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 
-type Operation = 'lead_submission' | 'http_request' | 'article_publication';
+type Operation =
+  'lead_submission' | 'http_request' | 'article_publication' | 'lead_mail';
 export interface FailureEvent {
   timestamp: string;
   level: 'error';
@@ -34,6 +35,15 @@ const allowedCodes = new Set([
   'EMFILE',
   'ENFILE',
   'ATTACHMENT_QUOTA',
+  'EAUTH',
+  'ESOCKET',
+  'ETIMEDOUT',
+  'EDNS',
+  'ECONNECTION',
+  'ETLS',
+  'SMTP_REJECTED',
+  'SMTP_ERROR',
+  'INVALID_LEAD',
 ]);
 
 function errorCode(error: unknown): string {
@@ -61,6 +71,7 @@ export class Diagnostics {
     lead_submission: 0,
     http_request: 0,
     article_publication: 0,
+    lead_mail: 0,
   };
   private readonly codes = new Map<string, number>();
   private logWriteFailuresTotal = 0;
